@@ -346,7 +346,7 @@ def check_risk(invoice: Invoice, text: str) -> list[Finding]:
             Finding(
                 code="vendor_renamed",
                 severity=HOLD,
-                message=f'{invoice.vendor} gives a former name, "{invoice.former_vendor_name}". '
+                message=f"{invoice.vendor} gives a former name ({invoice.former_vendor_name}). "
                 "Confirm the change before paying.",
                 evidence=invoice.former_vendor_name,
             )

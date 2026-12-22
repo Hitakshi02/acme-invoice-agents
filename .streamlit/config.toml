@@ -3,3 +3,9 @@ gatherUsageStats = false
 
 [theme]
 primaryColor = "#1f5f4a"
+
+[client]
+toolbarMode = "viewer"
+
+[server]
+maxUploadSize = 5

@@ -8,8 +8,9 @@ import streamlit as st
 
 from acme_invoices.config import ROOT, Settings
 from acme_invoices.context import log_to_file
-from acme_invoices.models import ProcessResult
+from acme_invoices.models import Outcome, ProcessResult
 from acme_invoices.normalize import invoice_number, money
+from acme_invoices.payment import amount_payable
 from acme_invoices.readers import SUPPORTED, DocumentError
 from acme_invoices.service import InvoiceService, ResolutionError
 
@@ -98,7 +99,7 @@ def process(service: InvoiceService, paths: list[Path]) -> None:
     for error in errors:
         st.error(error)
     if not errors:
-        st.session_state["flash"] = f"Processed {len(paths)} file(s)"
+        st.session_state["flash"] = f"Processed {len(paths)} file{'s' * (len(paths) > 1)}"
         st.session_state.pop("selected", None)
         st.rerun()
 
@@ -130,7 +131,9 @@ def show_inbox(service: InvoiceService, runs: list[dict]) -> None:
         delta_arrow="off",
     )
     seconds = sum(r["result"].duration_ms for r in runs) / len(runs) / 1000
-    metrics[3].metric("Average time per file", f"{seconds:.1f} s")
+    metrics[3].metric(
+        "Average time per file", f"{seconds:.1f} s" if seconds >= 0.1 else "under 0.1 s"
+    )
 
     views = {
         f"Needs you ({len(waiting)})": waiting,
@@ -190,7 +193,13 @@ def show_invoice(service: InvoiceService, run: dict) -> None:
     left, right = st.columns([3, 2], gap="large")
     with left:
         st.subheader("Why")
-        st.write(escape(result.decision.reason))
+        blocking = [
+            f.message for f in result.findings if f.severity.floor == result.decision.outcome
+        ]
+        if result.decision.outcome is Outcome.APPROVE or result.decision.reason != " ".join(
+            blocking
+        ):
+            st.write(escape(result.decision.reason))
         st.caption(decided_by(result))
         if result.amount_payable is not None:
             st.write(f"Paid: **{escape(money(result.amount_payable))}**")
@@ -260,6 +269,9 @@ def show_lines(result: ProcessResult) -> None:
 def resolve_form(service: InvoiceService, run: dict) -> None:
     result: ProcessResult = run["result"]
     st.subheader("Your decision")
+    if result.invoice.currency == "USD" and result.invoice.total is not None:
+        due = amount_payable(result.invoice, service.db)
+        st.write(f"Approving pays **{escape(money(due))}**.")
     with st.form("resolve"):
         rate_text = ""
         if result.invoice.currency != "USD":

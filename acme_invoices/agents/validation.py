@@ -123,4 +123,4 @@ def _tools(invoice: Invoice, ctx: RunContext) -> list[Tool]:
 
 
 def _count(findings: list[Finding]) -> str:
-    return "nothing to report" if not findings else f"{len(findings)} thing(s) to report"
+    return "no issues" if not findings else f"{len(findings)} issue{'s' * (len(findings) > 1)}"
