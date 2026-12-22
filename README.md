@@ -69,6 +69,21 @@ If Grok fails during a run, the rest of that run finishes on rules and says so. 
 | `acme_invoices/payment.py` | The only code that pays |
 | `acme_invoices/config.py` | Thresholds and settings |
 
+## A real Grok run
+
+You can see the agents at work here without a key. This is a live `grok-4.7` run on `invoice_1012.pdf`, a messy invoice that totals $25 under the $10,000 review line. It took 45 seconds. The steps are shortened; the quotes are Grok's own words, and the [full log](docs/grok_run_invoice_1012.jsonl) is unedited.
+
+| Agent | What it did |
+| --- | --- |
+| Ingestion | Grok read the PDF. Every value it returned was found in the document. |
+| Validation | Fixed rules raised 3 issues: repaired characters, a renamed vendor, and a total near the review line. |
+| Validation | Grok called `lookup_inventory` three times, then `recompute_totals` and `vendor_history`. It added no new issues. |
+| Approval | Drafted **hold**: "the name change is an open question that must be settled before payment." |
+| Critic | Accepted the draft: "The $25 gap under $10,000 is the ordinary result of 5% tax on a $9,500 subtotal, not amounts shaped to avoid review." |
+| Final rules | **Held for a person.** No money moved. |
+
+The critic accepted this draft the first time. `tests/test_agents.py` shows it sending a draft back, using scripted answers.
+
 ## Decisions I made where the brief was open
 
 - **A third outcome, "hold".** Some invoices need an answer, not a rejection: a euro invoice, a revised invoice, a vendor that changed its name.
