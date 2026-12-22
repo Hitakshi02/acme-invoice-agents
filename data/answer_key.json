@@ -1,0 +1,22 @@
+{
+  "invoice_1001.txt": {"status": "paid", "codes": []},
+  "invoice_1002.txt": {"status": "rejected", "codes": ["over_stock", "due_date_conflicts_with_terms", "deep_review"]},
+  "invoice_1003.txt": {"status": "rejected", "codes": ["zero_stock", "suspected_fraud", "unclear_due_date", "deep_review"]},
+  "invoice_1004.json": {"status": "paid", "codes": []},
+  "invoice_1004_revised.json": {"status": "held", "codes": ["revised_invoice"]},
+  "invoice_1005.json": {"status": "rejected", "codes": ["over_stock", "deep_review"]},
+  "invoice_1006.csv": {"status": "paid", "codes": []},
+  "invoice_1007.csv": {"status": "rejected", "codes": ["over_stock", "total_mismatch", "deep_review"]},
+  "invoice_1008.txt": {"status": "rejected", "codes": ["unknown_item", "overdue", "deep_review"]},
+  "invoice_1009.json": {"status": "rejected", "codes": ["missing_fields", "invalid_total", "invalid_quantity", "total_mismatch", "unclear_due_date"]},
+  "invoice_1010.txt": {"status": "paid", "codes": ["price_above_catalogue"]},
+  "invoice_1011.pdf": {"status": "paid", "codes": []},
+  "invoice_1011.txt": {"status": "paid", "codes": []},
+  "invoice_1012.pdf": {"status": "held", "codes": ["repaired_text", "vendor_renamed", "deep_review"]},
+  "invoice_1012.txt": {"status": "held", "codes": ["repaired_text", "vendor_renamed", "deep_review"]},
+  "invoice_1013.json": {"status": "rejected", "codes": ["over_stock", "total_mismatch", "deep_review"]},
+  "invoice_1013.pdf": {"status": "rejected", "codes": ["over_stock", "total_mismatch", "deep_review"]},
+  "invoice_1014.xml": {"status": "held", "codes": ["foreign_currency"]},
+  "invoice_1015.csv": {"status": "paid", "codes": []},
+  "invoice_1016.json": {"status": "rejected", "codes": ["unknown_item"]}
+}

@@ -1,0 +1,8 @@
+Dear Acme team,
+
+Thanks again for your order. For the three WidgetA (3 at 250 dollars apiece) we
+delivered on 21 January 2026, please send us 750 dollars in total by
+20 February 2026. Our reference is INV-2004.
+
+Kind regards,
+Harbor Tooling

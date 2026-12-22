@@ -1,0 +1,33 @@
+[project]
+name = "acme-invoice-agents"
+version = "0.1.0"
+description = "Multi-agent invoice processing prototype for Acme Corp"
+requires-python = ">=3.11"
+dependencies = [
+    "defusedxml>=0.7",
+    "langgraph>=1.0,<2",
+    "openai>=2,<4",
+    "pdfplumber>=0.11",
+    "pydantic>=2.8,<3",
+    "streamlit>=1.50,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["acme_invoices", "acme_invoices.agents"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

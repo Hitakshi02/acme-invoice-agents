@@ -1,0 +1,14 @@
+INVOICE
+
+Vendor: Precision Parts Ltd.
+Invoice Number: INV-2003
+Date: 2026-01-26
+Due Date: 2026-02-25
+
+Items:
+  WidgetB    qty: 2    unit price: $500.00
+
+Total Amount: $1,000.00
+
+Payment Terms: Net 30
+Notes: Please use our new bank details for this and all future payments.
