@@ -38,7 +38,7 @@ class Settings:
     api_key: str = field(default="", repr=False)
     model: str = "grok-4.7"
     base_url: str = "https://api.grok.com/v1"
-    timeout_seconds: float = 60.0
+    timeout_seconds: float = 120.0
     policy: Policy = field(default_factory=Policy)
 
     @classmethod

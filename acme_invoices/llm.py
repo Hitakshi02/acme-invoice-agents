@@ -54,7 +54,7 @@ class GrokModel:
             api_key=settings.api_key,
             base_url=settings.base_url,
             timeout=settings.timeout_seconds,
-            max_retries=2,
+            max_retries=1,
         )
 
     def ask(self, instructions, content, schema, tools=None, effort="low", on_tool=None):

@@ -83,8 +83,17 @@ If Grok fails during a run, the rest of that run finishes on rules and says so. 
 ```bash
 pytest                              # rules, agents, payments, command line and app
 python evaluate.py --mode offline   # decisions compared with the answer keys
-python evaluate.py --mode grok      # the same, using Grok (makes paid API calls)
+python evaluate.py --mode grok      # the same, using Grok (about 330,000 tokens)
 ```
+
+Results on 22 December 2026:
+
+| Mode | Matches the answer key | Wrongly paid | Time per file |
+| --- | --- | --- | --- |
+| Offline | 25 of 25 | 0 | under 1 second |
+| Grok (`grok-4.7`) | 25 of 25 | 0 | median 86 seconds, longest 267, with 12 files running at once |
+
+I tuned the prompts on these same invoices, so expect lower accuracy on new ones. Earlier Grok runs were too cautious: one held a clean invoice because the vendor's address, 742 Evergreen Terrace, is fictional. No Grok run paid an invoice that should not have been paid.
 
 The answer keys cover the 20 samples and 5 invoices I added: hidden instructions to the AI, a clean $11,000 order, new bank details, an invoice written as a letter, and an overpriced item. The brief gives expected results for only some samples; the rest are my judgement. The agent tests use a scripted model, so they need no key.
 
@@ -92,5 +101,6 @@ The answer keys cover the 20 samples and 5 invoices I added: hidden instructions
 
 - Scanned images are not read; they are held for a person.
 - The fraud checks look for known patterns and will miss new ones. There is no approved vendor list to check against.
+- Grok's answers vary between runs. The rules limit that to extra caution, so a clean invoice may sometimes be held.
 - Invoice text is sent to xAI when Grok is on. A real rollout needs a data agreement first.
 - The app has no login, and the reviewer types their own name. Both must change before real use.

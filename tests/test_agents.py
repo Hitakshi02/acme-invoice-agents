@@ -123,6 +123,8 @@ def test_model_cannot_approve_past_a_hard_rule(make_service, bank):
     result = make_service(model).process(OVER_STOCK_JSON)
     assert result.status == "rejected"
     assert "GadgetX" in result.decision.reason
+    # A rule settled this one, so the size of the invoice buys no extra reasoning.
+    assert model.asked("DraftDecision")[0][2] == "low"
     assert bank.payments == []
 
 
@@ -167,7 +169,7 @@ def test_large_invoice_gets_a_deeper_review(make_service):
     )
     model = ScriptedModel(ExtractedInvoice=[read], **answers)
     assert make_service(model).process(LARGE).status == "paid"
-    assert model.asked("Review")[0][2] == "high"
+    assert model.asked("Review")[0][2] == "medium"
 
 
 @pytest.mark.parametrize("failing", ["Concerns", "DraftDecision", "Review"])

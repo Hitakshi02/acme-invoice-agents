@@ -18,7 +18,8 @@ Fixed rules already checked stock, prices, arithmetic, dates and duplicates. Loo
 rules miss: inconsistent details, signs of fraud, notes that change what is owed. Use the
 tools to check facts. Report only new concerns, each with a short exact quote from the
 document. Use severity "hold" only when a careful accounts clerk would stop the payment, and
-"info" for anything else. An ordinary invoice has no concerns, so an empty list is a good answer."""
+"info" for anything else. You cannot verify whether a company or address really exists, so do not
+raise that as a concern. An ordinary invoice has no concerns, so an empty list is a good answer."""
 
 
 class ConcernLevel(StrEnum):
